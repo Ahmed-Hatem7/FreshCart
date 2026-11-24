@@ -1,0 +1,78 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../../services/auth/auth.service';
+import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { ErrorMessageComponent } from '../../../shared/components/ui/error-message/error-message.component';
+
+@Component({
+  selector: 'app-login',
+  imports: [ReactiveFormsModule, ErrorMessageComponent],
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.scss'
+})
+export class LoginComponent implements OnInit {
+  apiError: string = ''
+  isCallingAPI:boolean=false
+  subscription!:Subscription
+  loginform!:FormGroup
+  togglepassword:boolean=true
+
+ngOnInit(): void {
+  this.initform()
+}
+
+initform(){
+  this.loginform=new FormGroup({
+    email: new FormControl(null,[Validators.required,Validators.email]),
+    password: new FormControl(null,[Validators.required,Validators.pattern(/^[A-Z]\w{5,}$/)]),
+  } )
+
+}
+
+  
+
+ _authservice=inject(AuthService)
+ _router=inject(Router)
+
+ login(){
+
+console.log(this.loginform) 
+if (this.loginform.invalid){
+  this.loginform.markAllAsTouched()
+} 
+else{
+  this.apiError=''
+
+  this.isCallingAPI=true
+  if(this.subscription)this.subscription.unsubscribe()
+  this.subscription=this._authservice.loginuser(this.loginform.value).subscribe({
+    next:(res)=>{
+      console.log(res)
+      this.isCallingAPI=false;
+      this._router.navigate(['/home'])
+    },
+    error:(err)=>{
+      console.log(err)
+      this.apiError=err.error.message;
+      this.isCallingAPI=false;
+
+    },
+    complete(){
+      console.log("Login Done!")
+
+    }
+  })
+}
+ }
+
+ passwordtoggle(){
+  this.togglepassword=!this.togglepassword;
+
+ }
+
+ ngOnDestroy(): void {
+  this.subscription?.unsubscribe();
+}
+
+}

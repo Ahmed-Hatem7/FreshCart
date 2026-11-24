@@ -1,0 +1,68 @@
+
+<nav class="bg-white w-full border-b border-gray-200">
+      <div class="max-w-screen-xl flex relative flex-wrap items-center justify-between mx-auto p-4">
+    <div class="flex items-center gap-x-3">
+        <a href="http://localhost:4200/home" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <img src="images/DropIn logo.png" alt="DropIn Logo" class="w-36 h-16 object-contain"/></a>
+
+      <div class="hidden w-full md:block md:w-auto absolute md:static top-40 left-0" id="navbar-default">
+      <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border bg-slate-300 md:bg-transparent border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+        <li>
+          <a routerLink="/home" routerLinkActive="!text-main" class="block py-2 px-3 text-main rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Home</a>
+        </li>
+        <li>
+          <a routerLink="/categories" routerLinkActive="!text-main" class="block py-2 px-3 text-main rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Categories</a>
+        </li>
+        <li>
+          <a routerLink="/products" routerLinkActive="!text-main" class="block py-2 px-3 text-main rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Products</a>
+        </li>
+        <li>
+          <a routerLink="/cart" routerLinkActive="!text-main" class="block py-2 px-3 text-main  rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Cart</a>
+        </li>
+        <li>
+          <a routerLink="/brands" routerLinkActive="!text-main" class="block py-2 px-3 text-main  rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Brands</a>
+        </li>
+      </ul>
+    </div>
+    </div>
+
+    <div class="flex items-center gap-x-4">
+        <ul class="flex gap gap-x-3">
+            <li>
+                    <i class=" fa-brands fa-facebook"></i>
+            </li>
+             <li>
+                    <i class=" fa-brands fa-instagram"></i>
+            </li> 
+            <li>
+                    <i class=" fa-brands fa-tiktok"></i>
+            </li> 
+            <li>
+                    <i class=" fa-brands fa-twitter"></i>
+            </li>
+             <li>
+                    <i class=" fa-brands fa-linkedin"></i>
+            </li>
+             <li>
+                    <i class=" fa-brands fa-youtube"></i>
+            </li>
+        </ul>
+        <ul class="flex gap-x-3">
+            <li>
+                <a routerLink="/auth" routerLinkActive="text-main">Register</a>
+            </li>
+            <li>
+                <a routerLink="/auth/login" routerLinkActive="text-main">Login</a>
+            </li>
+             <li>
+                <a routerLink="/auth/login" routerLinkActive="text-main">signOut</a>
+            </li>
+        </ul>
+    </div>
+
+    <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-default" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
+    </button>
+  </div>
+</nav>
