@@ -6,7 +6,8 @@
         <img src="images/DropIn logo.png" alt="DropIn Logo" class="w-36 h-16 object-contain"/></a>
 
       <div class="hidden w-full md:block md:w-auto absolute md:static top-40 left-0" id="navbar-default">
-      <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border bg-slate-300 md:bg-transparent border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+      @if (isLoggedin) {
+        <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border bg-slate-300 md:bg-transparent border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
         <li>
           <a routerLink="/home" routerLinkActive="!text-main" class="block py-2 px-3 text-main rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Home</a>
         </li>
@@ -23,6 +24,7 @@
           <a routerLink="/brands" routerLinkActive="!text-main" class="block py-2 px-3 text-main  rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Brands</a>
         </li>
       </ul>
+    }
     </div>
     </div>
 
@@ -48,15 +50,20 @@
             </li>
         </ul>
         <ul class="flex gap-x-3">
+          @if (isLoggedin) {
+            <li>
+                <p (click)="signOut()">signOut</p>
+            </li>
+          }
+          @else {
             <li>
                 <a routerLink="/auth" routerLinkActive="text-main">Register</a>
             </li>
             <li>
                 <a routerLink="/auth/login" routerLinkActive="text-main">Login</a>
             </li>
-             <li>
-                <a routerLink="/auth/login" routerLinkActive="text-main">signOut</a>
-            </li>
+          }
+             
         </ul>
     </div>
 
