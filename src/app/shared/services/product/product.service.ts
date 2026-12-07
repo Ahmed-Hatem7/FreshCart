@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { identity, Observable } from 'rxjs';
 import { API_BASE_URL } from '../../../token/api-token';
 
 @Injectable({
@@ -14,8 +14,14 @@ export class ProductService {
 
   constructor() { }
 
-  getProducts(): Observable<any> {
-    return this._httpclient.get(`${this.baseURL}/products`)
+  getProducts(categoryId?:string): Observable<any> {
+    let url= categoryId ? `${this.baseURL}/products?category[in]=${categoryId}` : `${this.baseURL}/products`
+    return this._httpclient.get(url)
+
+  }
+
+   getProductbyID(id:string): Observable<any> {
+    return this._httpclient.get(`${this.baseURL}/products/${id}`)
 
   }
 }

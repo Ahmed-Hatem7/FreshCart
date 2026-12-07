@@ -14,69 +14,67 @@ import { CustomInputComponent } from '../../../shared/components/ui/custom-input
 })
 export class LoginComponent implements OnInit {
   apiError: string = ''
-  isCallingAPI:boolean=false
-  subscription!:Subscription
-  loginform!:FormGroup
-  togglepassword:boolean=true
+  isCallingAPI: boolean = false
+  subscription!: Subscription
+  loginform!: FormGroup
+  togglepassword: boolean = true
 
-ngOnInit(): void {
-  this.initform()
-}
+  _authservice = inject(AuthService)
+  _router = inject(Router)
 
-initform(){
-  this.loginform=new FormGroup({
-    email: new FormControl(null,[Validators.required,Validators.email]),
-    password: new FormControl(null,[Validators.required,Validators.pattern(/^[A-Z]\w{5,}$/)]),
-  } )
+  ngOnInit(): void {
+    this.initform()
+  }
 
-}
+  initform() {
+    this.loginform = new FormGroup({
+      email: new FormControl(null, [Validators.required, Validators.email]),
+      password: new FormControl(null, [Validators.required, Validators.pattern(/^[A-Z]\w{5,}$/)]),
+    })
 
-  
+  }
 
- _authservice=inject(AuthService)
- _router=inject(Router)
+  login() {
 
- login(){
-
-console.log(this.loginform) 
-if (this.loginform.invalid){
-  this.loginform.markAllAsTouched()
-} 
-else{
-  this.apiError=''
-
-  this.isCallingAPI=true
-  if(this.subscription)this.subscription.unsubscribe()
-  this.subscription=this._authservice.loginuser(this.loginform.value).subscribe({
-    next:(res)=>{
-      console.log(res)
-      this.isCallingAPI=false;
-      localStorage.setItem("userToken",res.token)
-      this._authservice.saveuser()
-
-      this._router.navigate(['/home'])
-    },
-    error:(err)=>{
-      console.log(err)
-      this.apiError=err.error.message;
-      this.isCallingAPI=false;
-
-    },
-    complete(){
-      console.log("Login Done!")
-
+    console.log(this.loginform)
+    if (this.loginform.invalid) {
+      this.loginform.markAllAsTouched()
     }
-  })
-}
- }
+    else {
+      this.apiError = ''
 
- passwordtoggle(){
-  this.togglepassword=!this.togglepassword;
+      this.isCallingAPI = true
+      if (this.subscription) this.subscription.unsubscribe()
+      this.subscription = this._authservice.loginuser(this.loginform.value).subscribe({
+        next: (res) => {
+          console.log(res)
+          this.isCallingAPI = false;
+          localStorage.setItem("userToken", res.token)
+          this._authservice.saveuser()
 
- }
+          this._router.navigate(['/home'])
+        },
+        error: (err) => {
+          console.log(err)
+          this.apiError = err.error.message;
+          this.isCallingAPI = false;
 
- ngOnDestroy(): void {
-  this.subscription?.unsubscribe();
-}
+        },
+        complete() {
+          console.log("Login Done!")
+
+        }
+      })
+    }
+  }
+
+  passwordtoggle() {
+    this.togglepassword = !this.togglepassword;
+
+  }
+
+  ngOnDestroy(): void {
+    this.subscription?.unsubscribe();
+  }
 
 }

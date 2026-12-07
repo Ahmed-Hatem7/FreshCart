@@ -1,1 +1,97 @@
-<p>cart works!</p>
+@if (cartDetails?.numOfCartItems!>0) {
+  <section class="cart">
+    <div class="cart__header flex justify-between items-center mb-7">
+      <h2 class="text-3xl font-semibold">
+        Total Cart Items: {{ cartDetails?.numOfCartItems }}
+      </h2>
+      <div class="flex items-center">
+        <p class="text-3xl font-semibold me-4">
+          Total Cart Price: {{ cartDetails?.data?.totalCartPrice }}
+        </p>
+        <button
+          type="button"
+          (click)="clearCart()"
+          class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+      <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead class="text-sm text-body bg-neutral-secondary-medium border-b border-default-medium">
+          <tr>
+            <th scope="col" class="px-16 py-3">
+              <span class="sr-only">Image</span>
+            </th>
+            <th scope="col" class="px-6 py-3 font-medium">Product</th>
+            <th scope="col" class="px-6 py-3 font-medium">Qty</th>
+            <th scope="col" class="px-6 py-3 font-medium">Price</th>
+            <th scope="col" class="px-6 py-3 font-medium">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of cartDetails?.data?.products; track item.product._id) {
+            <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
+              <td class="p-4">
+                <img
+                  [src]="item.product.imageCover"
+                  class="w-16 md:w-24 max-w-full max-h-full"
+                  [alt]="item.product.title"
+                />
+              </td>
+              <td class="px-6 py-4 font-semibold text-heading">
+                {{ item.product.title }}
+              </td>
+              <td class="px-6 py-4">
+                <div class="relative flex items-center gap-3">
+                  <button
+                    (click)="updateCount(item.product._id, item.count - 1)"
+                    type="button"
+                    aria-label="Decrease quantity"
+                    class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6"
+                  >
+                    <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14" />
+                    </svg>
+                  </button>
+                  <span>{{ item.count }}</span>
+                  <button
+                    (click)="updateCount(item.product._id, item.count + 1)"
+                    type="button"
+                    aria-label="Increase quantity"
+                    class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6"
+                  >
+                    <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+              <td class="px-6 py-4 font-semibold text-heading">
+                ${{ item.price }}
+              </td>
+              <td class="px-6 py-4">
+                <button
+                  type="button"
+                  (click)="removeItem(item.product._id)"
+                  class="font-medium text-fg-danger hover:underline"
+                >
+                  Remove
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="cart__actions">
+      <a [routerLink]="['/checkout',cartDetails?.cartId]" class="bg-main rounded-md p-4 text-white inline-block my-6">Continue</a>
+    </div>
+  </section>
+} @else {
+  <div class="text-center py-12">
+    <p class="text-xl font-medium text-body">Your cart is currently empty.</p>
+  </div>
+}

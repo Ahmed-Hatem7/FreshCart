@@ -1,1 +1,44 @@
-<p>checkout works!</p>
+<form [formGroup]="checkoutForm" (ngSubmit)="Completeorder()">
+  <div class="relative mb-5">
+    <label for="details" class="block mb-1 text-sm font-medium text-body">
+      Address Details
+    </label>
+    <app-custom-input
+      id="details"
+      formControlName="details"
+      type="text"
+      placeholder="Enter your address details"
+    />
+    @let detailsControl = checkoutForm.get('details');
+    <app-error-message [namecontrol]="detailsControl" />
+  </div>
+  <div class="relative mb-5">
+    <label for="city" class="block mb-1 text-sm font-medium text-body">
+       city
+    </label>
+    <app-custom-input
+      id="city"
+      formControlName="city"
+      type="text"
+      placeholder="Enter your city"
+    />
+    @let cityControl = checkoutForm.get('city');
+    <app-error-message [namecontrol]="cityControl" />
+  </div>
+  <div class="relative mb-5">
+    <label for="phone" class="block mb-1 text-sm font-medium text-body">
+        phone
+    </label>
+    <app-custom-input
+      id="phone"
+      formControlName="phone"
+      type="text"
+      placeholder="Enter your phone Number"
+    />
+    @let phoneControl = checkoutForm.get('phone');
+    <app-error-message [namecontrol]="phoneControl" />
+  </div>
+
+   <button type="submit" class="text-white bg-main box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+        CheckOut</button> 
+</form>

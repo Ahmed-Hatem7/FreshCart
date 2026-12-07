@@ -6,9 +6,10 @@ import { NavbarComponent } from './core/layout/navbar/navbar.component';
 import { FooterComponent } from './core/layout/footer/footer.component';
 import { AuthService } from './core/services/auth/auth.service';
 import { platform } from 'os';
+import { NgxSpinnerComponent } from 'ngx-spinner';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, FooterComponent],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent, NgxSpinnerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -28,9 +29,6 @@ export class AppComponent implements OnInit {
     this._flowbiteservice.loadFlowbite((flowbite)=> {
       console.log('flowbite loaded', flowbite)
     });
-
-   
-  
     
   }
 

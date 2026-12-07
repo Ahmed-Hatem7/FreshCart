@@ -68,7 +68,7 @@ else{
   }
  }
  ngOnDestroy(): void {
-   this.subsciption.unsubscribe()
+   this.subsciption?.unsubscribe()
  }
 
 }

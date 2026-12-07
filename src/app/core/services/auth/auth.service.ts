@@ -13,10 +13,11 @@ import { Router } from '@angular/router';
 export class AuthService {
   userData: BehaviorSubject<any> = new BehaviorSubject(null)
   baseURL = inject(API_BASE_URL)
-  _router=inject(Router)
+  _router = inject(Router)
+  _httpclient = inject(HttpClient)
 
   constructor() { }
-  _httpclient = inject(HttpClient)
+
 
   registeruser(userinfo: Authuser): Observable<any> {
     return this._httpclient.post(`${this.baseURL}/auth/signup`, userinfo)
@@ -31,17 +32,17 @@ export class AuthService {
     }
   }
 
-  isloggedinuser():boolean {
+  isloggedinuser(): boolean {
     if (localStorage.getItem("userToken")) {
       this.userData.next(jwtDecode(localStorage.getItem("userToken")!))
       return true
     }
-    else{
+    else {
       return false
     }
   }
 
-  logoutuser(){
+  logoutuser() {
     localStorage.removeItem("userToken")
     this.userData.next(null)
     this._router.navigate(['/auth/login'])
