@@ -1,46 +1,39 @@
-import { Category } from "./category"
+import { Brand } from './brand';
+import { Category, Subcategory } from './category';
 
+// Top-level Cart payload returned by GET/POST/PUT/DELETE item endpoints on /api/v1/cart.
 export interface Cart {
-  numOfCartItems: number
-  cartId: string
-  data: CartData
+  status?: string;
+  message?: string;
+  numOfCartItems: number;
+  cartId: string;
+  data: CartData;
 }
 
+// Server-computed cart contents and total price (never trusted from client input).
 export interface CartData {
-  _id: string
-  products: Product[]
-  totalCartPrice: number
+  id: string;
+  products: CartProductItem[];
+  totalCartPrice: number;
 }
 
-export interface Product {
-  count: number
-  _id: string
-  product: productDeails,
-  price: number
+// A single line item inside the user's cart (`price` is the product's unit price).
+export interface CartProductItem {
+  id: string;
+  count: number;
+  price: number;
+  product: CartProductSummary;
 }
 
-export interface productDeails {
-  subcategory: Subcategory[]
-  _id: string
-  title: string
-  quantity: number
-  imageCover: string
-  category: Category
-  brand: Brand
-  ratingsAverage: number
-  id: string
-}
-
-export interface Subcategory {
-  _id: string
-  name: string
-  slug: string
-  category: string
-}
-
-export interface Brand {
-  _id: string
-  name: string
-  slug: string
-  image: string
+// Lightweight product projection embedded in cart line items,
+// reusing the canonical Category, Brand, and Subcategory interfaces.
+export interface CartProductSummary {
+  id: string;
+  title: string;
+  quantity: number;
+  imageCover: string;
+  category: Category;
+  brand: Brand;
+  subcategory: Subcategory[];
+  ratingsAverage: number;
 }

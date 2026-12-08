@@ -1,13 +1,10 @@
-
 <div class="mb-5">
-  <h2 class="text-4xl mb-4">Popular Catrgories</h2>
-<owl-carousel-o [options]="customOptions">
-
-    @for (category of categories; track $index) {
-      <ng-template carouselSlide [id]="category._id">
-        <img [src]="category.image" class="h-[300px]" [alt]="category.name" [title]="category.name">
+  <h2 class="text-4xl mb-4">Popular Categories</h2>
+  <owl-carousel-o [options]="customOptions">
+    @for (category of categories; track category.id) {
+      <ng-template carouselSlide [id]="category.id">
+        <img [src]="category.image" class="h-[300px]" [alt]="category.name" [title]="category.name" />
       </ng-template>
     }
-
   </owl-carousel-o>
 </div>

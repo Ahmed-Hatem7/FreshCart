@@ -1,66 +1,68 @@
-
-
 <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
-    <table class="w-full text-sm text-left rtl:text-right text-body">
-        <thead class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
-            <tr>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    Product id
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    isPaid
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    PaymentType
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    Price
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    Delivery status
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    View
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (order of allOrders; track $index) {
-                 <tr class="bg-neutral-primary border-b border-default">
-                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
-                {{order.id}}
-                </th>
-                <td class="px-6 py-4">
-                    {{order.isPaid}}
-                </td>
-                <td class="px-6 py-4">
-                    {{order.paymentMethodType}}
-                </td>
-                <td class="px-6 py-4">
-                    {{order.totalOrderPrice}}
-                </td>
-                <td class="px-6 py-4">
-                    {{order.isDelivered}}
-                </td>
-                <td class="px-6 py-4">
-                    
-                    <i (click)="opemModal($index)" class="fa fa-eye"></i>
-                </td>
-
-            </tr>
-
-            }
-        </tbody>
-    </table>
+  <table class="w-full text-sm text-left rtl:text-right text-body">
+    <thead class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
+      <tr>
+        <th scope="col" class="px-6 py-3 font-medium">Order ID</th>
+        <th scope="col" class="px-6 py-3 font-medium">Paid</th>
+        <th scope="col" class="px-6 py-3 font-medium">Payment Type</th>
+        <th scope="col" class="px-6 py-3 font-medium">Price</th>
+        <th scope="col" class="px-6 py-3 font-medium">Delivery Status</th>
+        <th scope="col" class="px-6 py-3 font-medium">View</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of allOrders; track order.id; let i = $index) {
+        <tr class="bg-neutral-primary border-b border-default">
+          <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+            {{ order.id }}
+          </th>
+          <td class="px-6 py-4">
+            {{ order.isPaid ? 'Yes' : 'No' }}
+          </td>
+          <td class="px-6 py-4">
+            {{ order.paymentMethodType }}
+          </td>
+          <td class="px-6 py-4">
+            ${{ order.totalOrderPrice }}
+          </td>
+          <td class="px-6 py-4">
+            {{ order.isDelivered ? 'Delivered' : 'Pending' }}
+          </td>
+          <td class="px-6 py-4">
+            <button type="button" (click)="openModal(i)" class="cursor-pointer hover:text-main" aria-label="View order items">
+              <i class="fa fa-eye"></i>
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
 </div>
 
-@if (showModel) {
-    <div class="fixed inset-0 bg-slate-00 bg-opacity-600 z-20 flex items-center justify-center">
-    <div class="bg-white max-w-96">
-         <table class="w-full text-sm text-left rtl:text-right text-body">
+@if (showModal) {
+  <div
+    class="fixed inset-0 bg-slate-900/60 z-20 flex items-center justify-center p-4"
+    (click)="closeModal()"
+  >
+    <div
+      class="bg-white rounded-md shadow-lg max-w-2xl w-full p-4 max-h-[80vh] overflow-y-auto"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Order Items</h3>
+        <button
+          type="button"
+          (click)="closeModal()"
+          class="text-gray-500 hover:text-gray-800 px-2 py-1"
+          aria-label="Close modal"
+        >
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      <table class="w-full text-sm text-left rtl:text-right text-body">
         <thead class="text-sm text-body bg-neutral-secondary-medium border-b border-default-medium">
           <tr>
-            <th scope="col" class="px-16 py-3">
+            <th scope="col" class="px-6 py-3">
               <span class="sr-only">Image</span>
             </th>
             <th scope="col" class="px-6 py-3 font-medium">Product</th>
@@ -69,7 +71,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (item of cartItems; track  $index ) {
+          @for (item of cartItems; track item.id) {
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
               <td class="p-4">
                 <img
@@ -82,11 +84,7 @@
                 {{ item.product.title }}
               </td>
               <td class="px-6 py-4">
-                    <svg class="w-3 h-3 text-heading" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14" />
-                    </svg>
-                  <span>{{ item.count }}</span>
-                
+                <span>{{ item.count }}</span>
               </td>
               <td class="px-6 py-4 font-semibold text-heading">
                 ${{ item.price }}
@@ -96,7 +94,5 @@
         </tbody>
       </table>
     </div>
-    
-</div>
+  </div>
 }
-

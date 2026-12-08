@@ -43,8 +43,7 @@ else{
       this._router.navigate(['/auth/login'])
     },
     error:(err)=>{
-      console.log(err)
-      this.apiError=err.error.message;
+      this.apiError = err?.error?.message ?? 'Unable to register. Please try again.';
       this.isCallingAPI=false;
 
     },

@@ -1,62 +1,61 @@
+import { Brand } from './brand';
+import { Category, Subcategory } from './category';
+
+// Shipping form payload sent inside `{ shippingAddress }` to checkout endpoints.
+export interface ShippingAddress {
+  details: string;
+  phone: string;
+  city: string;
+}
+
+// Response returned by POST /api/v1/orders/checkout-session/{cartId} containing
+// the Stripe-hosted Checkout URL that the browser redirects to.
+export interface CheckoutSessionResponse {
+  status: string;
+  session: {
+    url: string;
+    successUrl?: string;
+    cancelUrl?: string;
+  };
+}
+
+// Immutable order snapshot returned by GET /api/v1/orders/user/{userId} and cash checkout.
 export interface Order {
-  taxPrice: number
-  shippingPrice: number
-  totalOrderPrice: number
-  paymentMethodType: string
-  isPaid: boolean
-  isDelivered: boolean
-  _id: string
-  user: User
-  cartItems: CartItem[]
-  createdAt: string
-  updatedAt: string
-  id: number
-  __v: number
+  id: string;
+  taxPrice: number;
+  shippingPrice: number;
+  totalOrderPrice: number;
+  paymentMethodType: string;
+  isPaid: boolean;
+  isDelivered: boolean;
+  user: OrderUser;
+  cartItems: OrderItem[];
+  shippingAddress?: ShippingAddress;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export interface User {
-  _id: string
-  name: string
-  email: string
-  phone: string
+export interface OrderUser {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
 }
 
-export interface CartItem {
-  count: number
-  _id: string
-  product: Product
-  price: number
+export interface OrderItem {
+  id: string;
+  count: number;
+  price: number;
+  product: OrderProductSummary;
 }
 
-export interface Product {
-  subcategory: Subcategory[]
-  ratingsQuantity: number
-  _id: string
-  title: string
-  imageCover: string
-  category: Category
-  brand: Brand
-  ratingsAverage: number
-  id: string
-}
-
-export interface Subcategory {
-  _id: string
-  name: string
-  slug: string
-  category: string
-}
-
-export interface Category {
-  _id: string
-  name: string
-  slug: string
-  image: string
-}
-
-export interface Brand {
-  _id: string
-  name: string
-  slug: string
-  image: string
+export interface OrderProductSummary {
+  id: string;
+  title: string;
+  imageCover: string;
+  ratingsAverage: number;
+  ratingsQuantity: number;
+  category: Category;
+  brand: Brand;
+  subcategory: Subcategory[];
 }

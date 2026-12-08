@@ -2,7 +2,7 @@
 <nav class="bg-white w-full border-b border-gray-200">
       <div class="max-w-screen-xl flex relative flex-wrap items-center justify-between mx-auto p-4">
     <div class="flex items-center gap-x-3">
-        <a href="http://localhost:4200/home" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <a routerLink="/home" class="flex items-center space-x-3 rtl:space-x-reverse">
         <img src="images/DropIn logo.png" alt="DropIn Logo" class="w-36 h-16 object-contain"/></a>
 
       <div class="hidden w-full md:block md:w-auto absolute md:static top-40 left-0" id="navbar-default">
@@ -22,6 +22,9 @@
         </li>
         <li>
           <a routerLink="/brands" routerLinkActive="!text-main" class="block py-2 px-3 text-main  rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Brands</a>
+        </li>
+        <li>
+          <a routerLink="/allorders" routerLinkActive="!text-main" class="block py-2 px-3 text-main  rounded md:bg-transparent md:text-gray md:p-0" aria-current="page">Orders</a>
         </li>
       </ul>
     }
@@ -52,7 +55,7 @@
         <ul class="flex gap-x-3">
           @if (isLoggedin) {
             <li>
-                <p (click)="signOut()">signOut</p>
+                <button type="button" (click)="signOut()" class="cursor-pointer hover:text-main">Sign Out</button>
             </li>
           }
           @else {

@@ -32,7 +32,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (item of cartDetails?.data?.products; track item.product._id) {
+          @for (item of cartDetails?.data?.products; track item.product.id) {
             <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
               <td class="p-4">
                 <img
@@ -47,7 +47,7 @@
               <td class="px-6 py-4">
                 <div class="relative flex items-center gap-3">
                   <button
-                    (click)="updateCount(item.product._id, item.count - 1)"
+                    (click)="updateCount(item.product.id, item.count - 1)"
                     type="button"
                     aria-label="Decrease quantity"
                     class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6"
@@ -58,7 +58,7 @@
                   </button>
                   <span>{{ item.count }}</span>
                   <button
-                    (click)="updateCount(item.product._id, item.count + 1)"
+                    (click)="updateCount(item.product.id, item.count + 1)"
                     type="button"
                     aria-label="Increase quantity"
                     class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6"
@@ -75,7 +75,7 @@
               <td class="px-6 py-4">
                 <button
                   type="button"
-                  (click)="removeItem(item.product._id)"
+                  (click)="removeItem(item.product.id)"
                   class="font-medium text-fg-danger hover:underline"
                 >
                   Remove

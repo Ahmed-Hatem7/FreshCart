@@ -1,10 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { ProductService } from '../../../../../shared/services/product/product.service';
-import { subscribe } from 'diagnostics_channel';
-import { product } from '../../../../../shared/interfaces/product';
-import { ProductItemComponent } from '../../../../../shared/components/ui/product-item/product-item.component';
-import { CartService } from '../../../../../shared/services/cart/cart.service';
 import { ToastrService } from 'ngx-toastr';
+import { ProductItemComponent } from '../../../../../shared/components/ui/product-item/product-item.component';
+import { Product } from '../../../../../shared/interfaces/product';
+import { CartService } from '../../../../../shared/services/cart/cart.service';
+import { ProductService } from '../../../../../shared/services/product/product.service';
 
 @Component({
   selector: 'app-recent-products',
@@ -13,40 +12,32 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './recent-products.component.scss'
 })
 export class RecentProductsComponent implements OnInit {
+  private readonly _productService = inject(ProductService);
+  private readonly _cartService = inject(CartService);
+  private readonly _toastr = inject(ToastrService);
 
-  private readonly _productservice = inject(ProductService)
-  private readonly _cartService = inject(CartService)
-  private readonly _toastr = inject(ToastrService)
-
-  products!: product[]
+  // Initialized to an empty array so @for renders cleanly before the API responds.
+  products: Product[] = [];
 
   ngOnInit(): void {
-    this.getProducts()
-  }
-  getProducts() {
-    this._productservice.getProducts().subscribe({
-      next: (res) => {
-        console.log(res.data)
-        this.products = res.data
-      },
-      error: (err) => {
-        console.log(err)
-      },
-      complete() {
-        console.log("Complete")
-      }
-    })
+    this.getProducts();
   }
 
-  addtocart(id: string) {
+  // Loads the product list from GET /api/v1/products and extracts `res.data`.
+  getProducts(): void {
+    this._productService.getProducts().subscribe({
+      next: (res) => {
+        this.products = res.data;
+      }
+    });
+  }
+
+  // Handles the output event from child ProductItemComponent cards (smart/dumb component pattern).
+  addtocart(id: string): void {
     this._cartService.addProductToCart(id).subscribe({
       next: (res) => {
-        console.log(res)
-        this._toastr.success(res.message, 'Hii!');
-
-
+        this._toastr.success(res.message ?? 'Product added to cart', 'Cart');
       }
-    })
+    });
   }
-
 }

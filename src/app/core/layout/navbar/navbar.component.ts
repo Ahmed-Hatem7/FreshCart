@@ -1,5 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { DecodedToken } from '../../interfaces/authuser';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
@@ -9,25 +11,23 @@ import { AuthService } from '../../services/auth/auth.service';
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent implements OnInit {
-  _authService = inject(AuthService)
-  isLoggedin: any
-  constructor() {
-  }
+  private readonly _authService = inject(AuthService);
+  // DestroyRef lets takeUntilDestroyed() automatically unsubscribe when the component is destroyed.
+  private readonly _destroyRef = inject(DestroyRef);
+
+  // Holds the decoded JWT claims when logged in, or null when logged out (drives @if in navbar HTML).
+  isLoggedin: DecodedToken | null = null;
 
   ngOnInit(): void {
-    this.checkloginstatus()
+    // Subscribes to AuthService's BehaviorSubject so the navbar switches immediately on login/logout.
+    this._authService.userData
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe((user) => {
+        this.isLoggedin = user;
+      });
   }
-  checkloginstatus() {
-    this._authService.userData.subscribe({
-      next: (res) => {
-        this.isLoggedin = res
-      }
-    })
 
-  }
-  signOut(){
-    this._authService.logoutuser()
+  signOut(): void {
+    this._authService.logoutuser();
   }
 }
-
-

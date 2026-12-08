@@ -55,10 +55,8 @@ export class LoginComponent implements OnInit {
           this._router.navigate(['/home'])
         },
         error: (err) => {
-          console.log(err)
-          this.apiError = err.error.message;
+          this.apiError = err?.error?.message ?? 'Unable to sign in. Please try again.';
           this.isCallingAPI = false;
-
         },
         complete() {
           console.log("Login Done!")

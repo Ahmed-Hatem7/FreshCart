@@ -1,41 +1,42 @@
 @if (APIError) {
-<h2>Failed to load Products</h2>
-}
-@else {
-<div class="flex justify-between items-center my-10">
-  <div class="w-[35%]">
-    <owl-carousel-o [options]="customOptions">
-
-      @for (image of productDeatils.images; track $index) {
-      <ng-template carouselSlide [id]="productDeatils.id">
-        <img [src]="image" class="" [alt]="image" [title]="image">
-      </ng-template>
-      }
-    </owl-carousel-o>
-  </div>
-  <div class="w-[35%]">
-    <h1 class="text-4xl mb-3">{{productDeatils.title}}</h1>
-    <p class="mb-8">{{productDeatils.description}}</p>
-    <span class="text-main">{{productDeatils.category.name}}</span>
-    <div class="flex justify-between">
-      <p>{{productDeatils.price}}</p>
-      <p><i class="fa fa-star text-[#ffc908]"></i>{{productDeatils.ratingsAverage}}</p>
+  <h2>Failed to load Product</h2>
+} @else if (productDetails) {
+  <div class="flex justify-between items-center my-10">
+    <div class="w-[35%]">
+      <owl-carousel-o [options]="customOptions">
+        @for (image of productDetails.images; track $index) {
+          <ng-template carouselSlide [id]="'slide-' + $index">
+            <img [src]="image" [alt]="productDetails.title" [title]="productDetails.title" />
+          </ng-template>
+        }
+      </owl-carousel-o>
     </div>
-    <button (click)="addtocart(productDeatils.id )"
-      class="bg-main group-hover:opacity-100 transition-all duration-500 text-white p-2 rounded-md w-[90] mx-auto block">
-      @if(isLoading){
-      <i class="fa fa-spin fa-spinner"></i>
-      }
-      @else{Add to Cart}
-    </button>
-
+    <div class="w-[35%]">
+      <h1 class="text-4xl mb-3">{{ productDetails.title }}</h1>
+      <p class="mb-8">{{ productDetails.description }}</p>
+      <span class="text-main">{{ productDetails.category.name }}</span>
+      <div class="flex justify-between">
+        <p>{{ productDetails.price }}</p>
+        <p><i class="fa fa-star text-[#ffc908]"></i> {{ productDetails.ratingsAverage }}</p>
+      </div>
+      <button
+        type="button"
+        (click)="addtocart(productDetails.id)"
+        class="bg-main group-hover:opacity-100 transition-all duration-500 text-white p-2 rounded-md w-[90%] mx-auto block"
+      >
+        @if (isLoading) {
+          <i class="fa fa-spin fa-spinner"></i>
+        } @else {
+          Add to Cart
+        }
+      </button>
+    </div>
   </div>
-</div>
 
-<h2 class="text-4xl">Related Products</h2>
-<div class="grid md:grid-cols-3 gap-3 lg:grid-cols-5 mb-7">
-  @for (product of relatedProducts; track $index) {
-  <app-product-item (fireAddtoCart)="addtocart($event)" [product]="product"></app-product-item>
-  }
-</div>
+  <h2 class="text-4xl">Related Products</h2>
+  <div class="grid md:grid-cols-3 gap-3 lg:grid-cols-5 mb-7">
+    @for (product of relatedProducts; track product.id) {
+      <app-product-item (fireAddtoCart)="addtocart($event)" [product]="product"></app-product-item>
+    }
+  </div>
 }

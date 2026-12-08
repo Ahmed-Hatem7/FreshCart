@@ -23,7 +23,7 @@
                     <li>email is not valid</li>
                     }
                     @else if (namecontrol?.getError('pattern')) {
-                    <li>password is not valid</li>
+                    <li>{{ patternMessage }}</li>
                     }
 
                 </ul>
